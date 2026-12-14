@@ -1,0 +1,23 @@
+{% load static %}
+<script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/lightbox2/js/lightbox.min.js' %}"></script>
+<script src="{% static 'vendor/nouislider/nouislider.min.js' %}"></script>
+<script src="{% static 'vendor/bootstrap-select/js/bootstrap-select.min.js' %}"></script>
+<script src="{% static 'vendor/owl.carousel2/owl.carousel.min.js' %}"></script>
+<script src="{% static 'vendor/owl.carousel2.thumbs/owl.carousel2.thumbs.min.js' %}"></script>
+<script src="{% static 'js/front.js' %}"></script>
+<script>
+(function(){
+  var range=document.getElementById('range');
+  if(range && window.noUiSlider){
+    noUiSlider.create(range,{range:{min:0,max:2000},step:5,start:[100,1000],margin:300,connect:true,direction:'ltr',orientation:'horizontal',behaviour:'tap-drag',tooltips:true,format:{to:function(v){return '₹'+v;},from:function(v){return v.replace('₹','');}}});
+  }
+  var root=document.documentElement, toggle=document.getElementById('themeToggle');
+  var saved=localStorage.getItem('nova-theme');
+  if(saved){root.setAttribute('data-theme',saved);}
+  function setIcon(theme){if(toggle){var icon=toggle.querySelector('i');if(icon){icon.className=theme==='dark'?'fas fa-sun':'fas fa-moon';}}}
+  setIcon(saved || 'light');
+  if(toggle){toggle.addEventListener('click',function(){var next=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',next);localStorage.setItem('nova-theme',next);setIcon(next);});}
+})();
+</script>

@@ -1,0 +1,16 @@
+<footer class="nova-footer">
+  <div class="container py-5">
+    <div class="row align-items-start">
+      <div class="col-lg-4 mb-5 mb-lg-0">
+        <div class="nova-footer-brand">NOVA<span>.</span></div>
+        <p class="footer-intro">Modern essentials for how you dress, move, create and live. Curated fashion, beauty, tech and accessories in one place.</p>
+        <div class="footer-social"><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a></div>
+      </div>
+      <div class="col-6 col-lg-2 mb-4"><h6>Shop</h6><a href="{% url 'store:all-categories' %}">Shop all</a><a href="{% url 'store:all-categories' %}">New arrivals</a><a href="{% url 'store:all-categories' %}">Trending</a></div>
+      <div class="col-6 col-lg-2 mb-4"><h6>Categories</h6><a href="{% url 'store:all-categories' %}">Men's</a><a href="{% url 'store:all-categories' %}">Women's</a><a href="{% url 'store:all-categories' %}">Gadgets</a><a href="{% url 'store:all-categories' %}">Beauty</a></div>
+      <div class="col-6 col-lg-2 mb-4"><h6>Support</h6><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">FAQs</a></div>
+      <div class="col-6 col-lg-2 mb-4"><h6>Account</h6>{% if request.user.is_authenticated %}<a href="{% url 'store:profile' %}">Profile</a><a href="{% url 'store:orders' %}">Orders</a>{% else %}<a href="{% url 'store:login' %}">Login</a><a href="{% url 'store:register' %}">Create account</a>{% endif %}</div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NOVA. All rights reserved.</span><span>Fashion • Beauty • Tech • Lifestyle</span></div>
+  </div>
+</footer>

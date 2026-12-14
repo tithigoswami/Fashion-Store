@@ -1,0 +1,36 @@
+{% load static %}
+<header class="site-header">
+  <div class="top-strip">Free shipping on orders over ₹999 <span>•</span> Easy 7-day returns</div>
+  <div class="container px-3 px-lg-0">
+    <nav class="navbar navbar-expand-lg nova-nav">
+      <a class="navbar-brand nova-brand" href="{% url 'store:home' %}">NOVA<span>.</span><small>STYLE / LIFE</small></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#novaNav" aria-controls="novaNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="novaNav">
+        <ul class="navbar-nav mx-auto nova-main-links">
+          <li class="nav-item"><a class="nav-link" href="{% url 'store:home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'store:all-categories' %}">Shop All</a></li>
+          {% if categories_menu %}{% for cat in categories_menu|slice:':6' %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'store:category-products' cat.slug %}">{{ cat.title }}</a></li>
+          {% endfor %}{% endif %}
+        </ul>
+        <ul class="navbar-nav align-items-lg-center nova-actions">
+          <li class="nav-item"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><span class="d-none d-xl-inline">Theme</span></button></li>
+          {% if request.user.is_authenticated %}
+            <li class="nav-item"><a class="nav-link nav-icon-link" href="{% url 'store:cart' %}"><i class="fas fa-shopping-bag"></i><span>Bag</span><b>{{ cart_items.count }}</b></a></li>
+            <li class="nav-item dropdown"><a class="nav-link nav-icon-link dropdown-toggle" href="#" data-toggle="dropdown"><i class="far fa-user"></i><span>Account</span></a>
+              <div class="dropdown-menu dropdown-menu-right nova-dropdown">
+                <a class="dropdown-item" href="{% url 'store:profile' %}">Profile</a>
+                <a class="dropdown-item" href="{% url 'store:orders' %}">Orders</a>
+                <a class="dropdown-item" href="{% url 'store:password-change' %}">Change password</a>
+                <div class="dropdown-divider"></div><a class="dropdown-item" href="{% url 'store:logout' %}">Log out</a>
+              </div>
+            </li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'store:login' %}">Login</a></li>
+            <li class="nav-item"><a class="nav-join" href="{% url 'store:register' %}">Join NOVA</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
